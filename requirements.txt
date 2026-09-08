@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.1+cpu
+ultralytics==8.2.2
+sentence-transformers==3.0.1
+faiss-cpu==1.8.0
+numpy==1.26.4
+nltk==3.8.1
+regex==2024.5.15
+pdf2image==1.17.0
+Pillow==10.3.0
+pytesseract==0.3.10
+datasets
+scikit-learn
+python-Levenshtein

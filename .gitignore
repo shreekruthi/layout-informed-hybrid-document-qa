@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Models and datasets
+models/
+datasets/
+data/
+
+# Generated files
+output/
+predictions/
+uploads/
+
+# Temporary files
+tempCodeRunnerFile
+*.tmp
+
+# Environment / secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+# Duplicate / old project
+new_proj/
+
+# Temporary files
+tempCodeRunnerFile.py
+
+# Local test/demo files
+sample.pdf
+test_ocr.png

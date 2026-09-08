@@ -1,0 +1,23 @@
+{
+	"name": "PAMG-CR Challenge Environment",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"context": ".."
+	},
+	"mounts": [
+		// Mount local folders into the container for real-time changes
+		// This also ensures models, data, and outputs are saved on your PC
+		"source=${localWorkspaceFolder}/models,target=/app/models,type=bind,consistency=cached",
+		"source=${localWorkspaceFolder}/data,target=/app/data,type=bind,consistency=cached",
+		"source=${localWorkspaceFolder}/output,target=/app/output,type=bind,consistency=cached"
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python"
+			]
+		}
+	},
+	// Keeps the container running after build
+	"postCreateCommand": "sleep infinity"
+}
