@@ -12,3 +12,4 @@ pytesseract==0.3.10
 datasets
 scikit-learn
 python-Levenshtein
+rank-bm25==0.2.2
