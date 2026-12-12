@@ -13,9 +13,9 @@ def create_text_units(extracted_blocks, doc_filename):
     reading_order = 0
 
     # Sort by page, then top-to-bottom position
-    extracted_blocks.sort(key=lambda b: (b['page_number'], b['bbox_xyxy'][1]))
+    ordered_blocks = sorted(extracted_blocks, key=lambda b: (b['page_number'], b['bbox_xyxy'][1]))
 
-    for block in extracted_blocks:
+    for block in ordered_blocks:
         page_num = block['page_number']
 
         if page_num != current_page:
@@ -34,8 +34,8 @@ def create_text_units(extracted_blocks, doc_filename):
             continue
 
         # Filter out OCR noise
-        min_len = 5 if block['type'].lower() == 'table' else MIN_TEXT_LENGTH
-        if len(text) < MIN_TEXT_LENGTH:
+        min_len = 5 if region_type == 'table' else MIN_TEXT_LENGTH
+        if len(text) < min_len:
             continue
 
         base = {
