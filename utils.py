@@ -9,7 +9,7 @@ REQUIRED_INPUT_KEYS = {"documents", "query"}
 
 def load_input_json(json_path: Path) -> dict:
     try:
-        with open(json_path, 'r') as f:
+        with open(json_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
     except FileNotFoundError:
         logging.error(f"input.json not found at: {json_path}")
@@ -18,12 +18,17 @@ def load_input_json(json_path: Path) -> dict:
         logging.error(f"input.json is not valid JSON: {e}")
         raise
 
+    if not isinstance(data, dict):
+        raise ValueError("input.json must contain an object.")
     missing = REQUIRED_INPUT_KEYS - data.keys()
     if missing:
         raise ValueError(f"input.json missing keys: {missing}")
-    if not data["documents"]:
-        raise ValueError("'documents' is empty.")
-    if not data["query"].strip():
+    if not isinstance(data["documents"], list) or not data["documents"]:
+        raise ValueError("'documents' must be a nonempty list.")
+    for doc in data["documents"]:
+        if not isinstance(doc, dict) or not isinstance(doc.get("filename"), str) or not doc["filename"].strip():
+            raise ValueError("Each document must have a nonempty filename.")
+    if not isinstance(data["query"], str) or not data["query"].strip():
         raise ValueError("'query' is empty.")
 
     return data
